@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EVA Deck</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+
+</head>
+
+<body>
+
+<main class="app">
+
+    <!-- =======================================
+         STARTSCHERM
+    ======================================== -->
+
+    <section id="startScreen" class="screen">
+
+        <section class="intro">
+            <h1>EVA Deck</h1>
+            <p>Welkom bij dit bijzondere kaartspel</p>
+        </section>
+
+        <section class="setup-box">
+
+            <h2>Spel instellen</h2>
+
+            <label for="playerOne">Speler 1</label>
+            <input id="playerOne" type="text" value="Eva">
+
+            <label for="playerTwo">Speler 2</label>
+            <input id="playerTwo" type="text" value="Patries">
+
+            <label for="roundAmount">Aantal rondes</label>
+            <input id="roundAmount" type="number" value="1" min="1" max="10">
+
+            <label for="cardsPerRound">Kaarten per ronde</label>
+            <input id="cardsPerRound" type="number" value="10" min="2" max="50">
+
+        </section>
+
+        <section class="category-box">
+
+            <p>Categorieën</p>
+
+            <label>
+                <input type="checkbox" class="categoryCheck" value="Doen Sub" checked>
+                Doen Sub
+            </label>
+
+            <label>
+                <input type="checkbox" class="categoryCheck" value="Doen Femdom" checked>
+                Doen Femdom
+            </label>
+
+            <label>
+                <input type="checkbox" class="categoryCheck" value="Algemeen" checked>
+                Algemeen
+            </label>
+
+            <label>
+                <input type="checkbox" class="categoryCheck" value="Extreem">
+                Extreem
+            </label>
+
+        </section>
+
+        <button id="startButton">
+            Start spel
+        </button>
+
+    </section>
+
+    <!-- =======================================
+         SPEL
+    ======================================== -->
+
+    <section id="gameScreen" class="screen hidden">
+
+        <section class="game-top">
+
+            <h1>EVA Deck</h1>
+
+            <p id="gameSubtitle">
+                Ronde 1
+            </p>
+
+            <div class="score-row">
+
+                <div class="player-score">
+
+                    <span id="playerOneName">
+                        Eva
+                    </span>
+
+                    <strong id="scoreEva">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="round-block">
+
+                    <span id="roundInfo">
+                        Ronde 1
+                    </span>
+
+                    <span id="cardCounter">
+                        Kaart 0 van 10
+                    </span>
+
+                </div>
+
+                <div class="player-score">
+
+                    <span id="playerTwoName">
+                        Patries
+                    </span>
+
+                    <strong id="scorePatries">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <p id="turnInfo" class="turn-info">
+                Eva is aan zet
+            </p>
+
+        </section>
+
+        <!-- ===================================
+             KAART
+        ==================================== -->
+
+        <section class="card-container">
+
+            <div class="card" id="card">
+
+                <div class="card-inner">
+
+                    <!-- Achterkant -->
+
+                    <div class="card-face card-back">
+
+                        <img
+                            src="images/achterkant.png"
+                            class="card-back-image"
+                            alt="EVA Deck">
+
+                    </div>
+
+                    <!-- Voorkant -->
+
+                    <div class="card-face card-front">
+
+                        <div
+                            class="card-category"
+                            id="cardCategory">
+
+                            EVA
+
+                        </div>
+
+                        <div
+                            class="card-text"
+                            id="cardText">
+
+                            Tik op de kaart om te beginnen.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ===================================
+             ACTIEKNOPPEN
+        ==================================== -->
+
+        <section class="actions">
+
+            <button id="skipButton">
+                ⏭ Nieuwe kaart
+            </button>
+
+            <button id="rejectButton">
+                ❌ Geen punt
+            </button>
+
+            <button id="approveButton">
+                ✅ Goedgekeurd
+            </button>
+
+        </section>
+
+        <!-- ===================================
+             STATUS
+        ==================================== -->
+
+        <section class="status">
+
+            <p id="cardsLeft">
+                Beschikbare kaarten: 0
+            </p>
+
+        </section>
+
+    </section>
+
+</main>
+
+<!-- =======================================
+     DATABASE
+======================================= -->
+
+<script src="cards/doen_sub.js"></script>
+<script src="cards/doen_femdom.js"></script>
+<script src="cards/algemeen.js"></script>
+<script src="cards/extreem.js"></script>
+
+<script src="cards.js"></script>
+
+<!-- =======================================
+     ENGINE
+======================================= -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
